@@ -43,35 +43,6 @@ body::before{
   pointer-events:none;
 }
 
-/* floating bokeh */
-#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#bg i{
-  position:absolute;bottom:-40px;
-  border-radius:50%;
-  background:radial-gradient(circle, rgba(0,194,216,0.5), rgba(0,194,216,0) 70%);
-  filter:blur(1px);
-  animation:floatUp linear infinite;
-  opacity:0;
-}
-#bg i:nth-child(odd){background:radial-gradient(circle, rgba(248,246,242,0.35), rgba(248,246,242,0) 70%)}
-#bg i:nth-child(1){left:6%;width:10px;height:10px;animation-duration:19s;animation-delay:0s}
-#bg i:nth-child(2){left:14%;width:16px;height:16px;animation-duration:25s;animation-delay:4s}
-#bg i:nth-child(3){left:23%;width:8px;height:8px;animation-duration:17s;animation-delay:8s}
-#bg i:nth-child(4){left:31%;width:13px;height:13px;animation-duration:23s;animation-delay:2s}
-#bg i:nth-child(5){left:42%;width:7px;height:7px;animation-duration:27s;animation-delay:11s}
-#bg i:nth-child(6){left:55%;width:15px;height:15px;animation-duration:21s;animation-delay:6s}
-#bg i:nth-child(7){left:64%;width:9px;height:9px;animation-duration:18s;animation-delay:13s}
-#bg i:nth-child(8){left:72%;width:12px;height:12px;animation-duration:26s;animation-delay:1s}
-#bg i:nth-child(9){left:81%;width:8px;height:8px;animation-duration:20s;animation-delay:9s}
-#bg i:nth-child(10){left:88%;width:14px;height:14px;animation-duration:24s;animation-delay:5s}
-#bg i:nth-child(11){left:94%;width:10px;height:10px;animation-duration:22s;animation-delay:15s}
-#bg i:nth-child(12){left:48%;width:11px;height:11px;animation-duration:28s;animation-delay:17s}
-@keyframes floatUp{
-  0%{transform:translateY(0) translateX(0);opacity:0}
-  8%{opacity:.55}
-  85%{opacity:.3}
-  100%{transform:translateY(-110vh) translateX(24px);opacity:0}
-}
 
 /* ---------- header ---------- */
 header{
@@ -118,45 +89,6 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   transform-style:preserve-3d;
 }
 
-/* top sign on poles */
-.topsign{
-  position:relative;
-  margin-bottom:13px;
-  z-index:2;
-}
-.sign-inner{
-  position:relative;
-  background:linear-gradient(180deg,#0D384D,#072636);
-  border:1px solid rgba(0,194,216,0.35);
-  border-radius:14px;
-  padding:15px 34px 17px;
-  font-size:15px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
-  color:var(--signal);
-  text-shadow:0 0 16px rgba(0,194,216,0.7);
-  box-shadow:0 0 30px rgba(0,194,216,0.18), inset 0 1px 0 rgba(248,246,242,0.08);
-  animation:signBreath 3.2s ease-in-out infinite;
-}
-@keyframes signBreath{
-  0%,100%{box-shadow:0 0 22px rgba(0,194,216,0.14), inset 0 1px 0 rgba(248,246,242,0.08)}
-  50%{box-shadow:0 0 44px rgba(0,194,216,0.32), inset 0 1px 0 rgba(248,246,242,0.08)}
-}
-.sign-inner::before,.sign-inner::after{
-  content:'';
-  position:absolute;left:14px;right:14px;height:4px;
-  background-image:radial-gradient(circle, rgba(0,194,216,0.85) 1.4px, transparent 2px);
-  background-size:13px 4px;
-  animation:dotChase 0.8s steps(2) infinite;
-}
-.sign-inner::before{top:5px}
-.sign-inner::after{bottom:5px}
-@keyframes dotChase{0%{background-position:0 0}100%{background-position:13px 0}}
-.pole{
-  position:absolute;bottom:-13px;width:11px;height:13px;
-  background:linear-gradient(90deg,#0A3043,#10405A,#0A3043);
-  border:1px solid rgba(248,246,242,0.10);border-top:none;
-}
-.pole.pl{left:20%}
-.pole.pr{right:20%}
 
 /* belly glass — backlit branding panel */
 .belly{
@@ -264,31 +196,7 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
 }
 #spinBtn:hover{filter:brightness(1.06)}
 #spinBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #00798C, 0 4px 14px rgba(0,194,216,0.3), inset 0 1px 0 rgba(255,255,255,0.5)}
-.coin-slot{
-  width:13px;height:38px;
-  border-radius:7px;
-  background:#041824;
-  border:1px solid rgba(248,246,242,0.10);
-  box-shadow:inset 0 2px 7px rgba(0,0,0,0.8);
-  position:relative;
-}
-.coin-slot::after{
-  content:'';
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:3px;height:24px;border-radius:2px;
-  background:#02101A;
-  box-shadow:0 0 6px rgba(0,194,216,0.25);
-}
 
-/* glass sweep over the reels */
-.sweep{
-  position:absolute;inset:0;
-  z-index:3;
-  pointer-events:none;
-  overflow:hidden;
-  border-radius:18px;
-}
-.sweep{display:none}
 
 .machine{
   background:linear-gradient(180deg, #0D384D 0%, var(--ink-raised) 50%, #06222F 100%);
@@ -567,38 +475,10 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   letter-spacing:.28em;text-transform:uppercase;font-size:15px;
 }
 
-/* ---------- handle (removed by design — SPIN buttons drive the machine) ---------- */
-.handle{
-  display:none;
-  --hw:clamp(58px, 13vw, 118px);
-  width:var(--hw);
-  cursor:grab;
-  touch-action:none;
-  position:absolute;
-  right:calc(var(--hw) * -0.86);
-  top:50%;
-  transform:translateY(-64%);
-  z-index:2;
-}
-.handle svg{width:100%;height:auto}
-.handle:active{cursor:grabbing}
-.handle svg{overflow:visible;display:block}
-#armGroup{
-  transform-box:view-box;
-  transform-origin:52px 202px;
-  transition:transform .18s ease-out;
-}
-.handle.pulled #armGroup{transform:rotate(38deg)}
-.handle.snap #armGroup{transition:transform .55s cubic-bezier(.2,2.2,.4,1)}
 
 /* whole machine is clickable while ready */
 .machine.ready{cursor:pointer}
 .machine.ready:hover{box-shadow:0 40px 110px rgba(0,0,0,0.62), 0 0 110px rgba(0,194,216,0.13), inset 0 1px 0 rgba(248,246,242,0.10)}
-.handle.idle{animation:knobGlow 4s ease-in-out infinite}
-@keyframes knobGlow{
-  0%,100%{filter:drop-shadow(0 0 2px rgba(0,194,216,0.2))}
-  50%{filter:drop-shadow(0 0 8px rgba(0,194,216,0.5))}
-}
 .skip{
   margin-top:14px;
   background:none;border:none;cursor:pointer;
@@ -609,7 +489,7 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   padding:8px 12px;
 }
 .skip:hover{color:rgba(248,246,242,0.85)}
-.handle:focus-visible,.skip:focus-visible,.replay:focus-visible,#sndBtn:focus-visible,.cal-btn:focus-visible,.machine.ready:focus-visible,#spinBtn:focus-visible,.btn-sm:focus-visible{
+.skip:focus-visible,.replay:focus-visible,#sndBtn:focus-visible,.cal-link:focus-visible,.machine.ready:focus-visible,#spinBtn:focus-visible,.btn-sm:focus-visible{
   outline:2px solid var(--signal);
   outline-offset:3px;
   border-radius:8px;
@@ -674,18 +554,23 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
 }
 .card .win-eyebrow .trio{display:inline-flex;gap:4px}
 .card .win-eyebrow .trio svg{width:22px;height:22px}
-.cal-btn{
-  display:inline-block;
+.cal-label{
   margin-top:28px;
+  font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:#5C6670;
+}
+.cal-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cal-link{
+  display:inline-block;
   background:var(--ink);
   color:var(--paper);
   text-decoration:none;
-  font-size:13px;font-weight:500;letter-spacing:.04em;
-  padding:13px 28px;
+  font-size:13px;font-weight:500;letter-spacing:.03em;
+  padding:11px 24px;
   border-radius:999px;
   transition:background .2s ease;
 }
-.cal-btn:hover{background:#0A3043}
+.cal-link:hover{background:#0A3043}
 .card h1{
   font-size:clamp(30px,7vw,44px);
   font-weight:500;
@@ -752,7 +637,6 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   .lights i{width:5px;height:5px}
   .reels{gap:5px;padding:7px;border-radius:12px}
   .reel{border-radius:8px}
-  .handle{--hw:clamp(42px,12vw,56px);right:calc(var(--hw) * -0.78)}
   .tray{height:18px;margin-top:12px}
   #sndBtn{top:12px;right:12px;padding:7px 11px;font-size:11px}
   .belly{margin:12px -6px 0;padding:11px 8px 10px;gap:5px}
@@ -810,8 +694,7 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   .belly span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .hint,.hint .arrow{animation:none}
-  #bg i,.sweep::after,.sign-inner,.sign-inner::before,.sign-inner::after,.marquee h2,body::before,.handle.idle,.machine::after,.pedestal .led{animation:none}
+  .hint,.hint .arrow,.lights i{animation:none}
 }
 </style>
 </head>
@@ -855,7 +738,6 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
           <div class="reel" id="reel2"><div class="strip"></div></div>
           <span class="pay-arrow pa-l"></span>
           <span class="pay-arrow pa-r"></span>
-          <div class="sweep"></div>
         </div>
         </div>
         <div class="machine-bottom" aria-live="polite">
@@ -877,48 +759,6 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
 <path d="M3196.72 897.791L3522.61 549.68H3208.36V444.929H3682.38V557.086L3352.26 905.198H3690.85V1009.95H3196.72V897.791Z" fill="#F8F6F2"/>
 <path d="M4036.19 1022.65C3980.46 1022.65 3931.79 1010.65 3890.17 986.67C3848.55 961.982 3816.11 927.417 3792.83 882.978C3770.26 838.538 3758.97 786.692 3758.97 727.439C3758.97 668.891 3770.26 617.397 3792.83 572.958C3816.11 527.812 3848.2 493.248 3889.11 469.265C3930.73 444.576 3978.7 432.232 4033.02 432.232C4086.62 432.232 4133.53 444.223 4173.74 468.207C4214.65 492.19 4246.04 527.107 4267.91 572.958C4290.48 618.808 4301.77 672.771 4301.77 734.845V765.53H3899.7C3901.81 814.202 3914.86 851.235 3938.85 876.629C3963.53 902.023 3996.33 914.72 4037.25 914.72C4067.58 914.72 4092.62 908.019 4112.37 894.617C4132.12 881.214 4146.23 861.816 4154.7 836.422L4293.3 844.886C4278.49 899.907 4248.16 943.289 4202.31 975.031C4156.46 1006.77 4101.09 1022.65 4036.19 1022.65ZM4161.04 674.534C4158.22 630.094 4145.53 596.588 4122.95 574.016C4100.38 550.738 4070.4 539.099 4033.02 539.099C3996.33 539.099 3966 550.738 3942.02 574.016C3918.74 597.294 3904.63 630.8 3899.7 674.534H4161.04Z" fill="#F8F6F2"/>
 </svg><span>01 &middot; 07 &middot; 2026</span></div>
-        <div class="handle" id="handle" role="button" tabindex="0" aria-label="Pull the handle to reveal your invitation">
-        <svg width="120" height="300" viewBox="0 0 120 300" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#7D898F"/>
-              <stop offset=".42" stop-color="#EDF2F5"/>
-              <stop offset="1" stop-color="#4D585F"/>
-            </linearGradient>
-            <linearGradient id="houseGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#5E6A71"/>
-              <stop offset=".4" stop-color="#C9D3D8"/>
-              <stop offset=".75" stop-color="#8A969D"/>
-              <stop offset="1" stop-color="#46525A"/>
-            </linearGradient>
-            <radialGradient id="knobGrad" cx=".35" cy=".3" r="1">
-              <stop offset="0" stop-color="#8FEAF4"/>
-              <stop offset=".45" stop-color="#00C2D8"/>
-              <stop offset="1" stop-color="#007E92"/>
-            </radialGradient>
-          </defs>
-          <g id="armGroup">
-            <!-- tapered chrome arm -->
-            <path d="M44 202 L44 62 Q44 48 52 48 Q60 48 60 62 L62 202 Z" fill="url(#armGrad)" stroke="rgba(0,30,43,0.35)"/>
-            <!-- collar under the ball -->
-            <rect x="37" y="55" width="30" height="11" rx="5.5" fill="#9AA6AD" stroke="rgba(0,30,43,0.35)"/>
-            <!-- ball -->
-            <circle cx="52" cy="30" r="25" fill="url(#knobGrad)"/>
-            <circle cx="52" cy="30" r="25" fill="none" stroke="rgba(0,30,43,0.45)" stroke-width="1.5"/>
-            <ellipse cx="43" cy="20" rx="8" ry="6.5" fill="rgba(255,255,255,0.55)"/>
-          </g>
-          <!-- bearing housing bolted to the cabinet -->
-          <rect x="0" y="154" width="52" height="110" rx="20" fill="url(#houseGrad)" stroke="rgba(0,30,43,0.4)"/>
-          <rect x="9" y="166" width="34" height="86" rx="14" fill="rgba(2,16,26,0.28)"/>
-          <circle cx="26" cy="181" r="3.8" style="fill:#EDF2F5"/>
-          <circle cx="26" cy="181" r="3.8" fill="none" stroke="rgba(0,30,43,0.5)"/>
-          <circle cx="26" cy="237" r="3.8" style="fill:#EDF2F5"/>
-          <circle cx="26" cy="237" r="3.8" fill="none" stroke="rgba(0,30,43,0.5)"/>
-          <!-- pivot cap riding on the housing edge -->
-          <circle cx="52" cy="202" r="14" fill="url(#houseGrad)" stroke="rgba(0,30,43,0.45)" stroke-width="1.5"/>
-          <circle cx="52" cy="202" r="4.5" fill="#0A3043"/>
-        </svg>
-        </div>
       </div>
       <div class="pedestal"><i class="led"></i></div>
       <div class="floor"></div>
@@ -948,7 +788,12 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
           <span class="v">SUSHISAMBA London<small>SAMBAROOM Private Dining Room<br>110 Bishopsgate, London EC2N 4AY</small></span>
         </div>
       </div>
-      <a class="cal-btn" id="calBtn" download="sushi-night-with-aryze.ics" href="#">Add to calendar</a>
+      <div class="cal-label">Add to calendar</div>
+      <div class="cal-row">
+        <a class="cal-link" id="calGoogle" target="_blank" rel="noopener">Google</a>
+        <a class="cal-link" id="calOutlook" target="_blank" rel="noopener">Outlook</a>
+        <a class="cal-link" id="calApple" href="#">Apple</a>
+      </div>
       <p class="note">Seats are limited and this invitation is personal.<br>We look forward to seeing you.</p>
       <div class="brand">
         <svg width="4561" height="1428" viewBox="0 0 4561 1428" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1014,16 +859,13 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   var SUSHI = 'nigiri';
   var FILL = ['maki','chopsticks','sake','dice','chip']; /* spin filler — no nigiri, keeps the tease honest */
 
-  /* real-slot dramaturgy: first pull = near miss, second pull = jackpot */
+  /* idle window + the guaranteed winning line */
   var START = [['sake','nigiri','dice'], ['chip','maki','sake'],  ['nigiri','dice','maki']];
-  var NEAR  = [['sake','nigiri','dice'], ['chip','nigiri','maki'],['nigiri','chopsticks','sake']]; /* 🍣🍣✗ — nigiri visible just above the line on reel 3 */
   var WINT  = [['dice','nigiri','maki'], ['sake','nigiri','chip'],['maki','nigiri','dice']];
-  var spinsLeft = 2;
   var currentTriple = START.map(function(t){return t.slice()});
   var TARGET = 24;                 // strip index that lands on the payline
   var STRIP_LEN = TARGET + 3;      // room for the overshoot below
   var reels = [document.getElementById('reel0'),document.getElementById('reel1'),document.getElementById('reel2')];
-  var handle = document.getElementById('handle');
   var hint = document.getElementById('hint');
   var invite = document.getElementById('invite');
   var slotScene = document.getElementById('slotScene');
@@ -1033,8 +875,8 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   var spinning = false, played = false;
 
   function cellH(){
-    /* measure a real cell's layout box — offsetHeight ignores the 3D
-       parallax transform, which would otherwise skew the landing maths */
+    /* measure a real cell's layout box — offsetHeight is immune to
+       ancestor transforms, which would otherwise skew the landing maths */
     var c = reels[0].querySelector('.cell');
     return c ? c.offsetHeight : 90;
   }
@@ -1120,9 +962,8 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
     revealInvite();
   });
 
-  /* the whole cabinet is a target, not just the handle */
+  /* the whole cabinet is a target */
   machineEl.classList.add('ready');
-  handle.classList.add('idle');
   machineEl.addEventListener('click', pullAndSpin);
 
   /* button deck: SPIN + MAX BET spin, BET ONE is a playful no-op */
@@ -1142,7 +983,6 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
     setTimeout(function(){ if(!spinning) machineEl.classList.remove('spinning'); }, 650);
   });
 
-  /* (parallax removed — calmer is better) */
 
   var sndBtn = document.getElementById('sndBtn');
   sndBtn.addEventListener('click', function(){
@@ -1191,18 +1031,15 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   function spin(){
     if(spinning || played) return;
     spinning = true;
-    var spinIdx = 1; /* every guest wins on the first pull */
     hint.style.display = 'none';
     skipBtn.style.display = 'none';
-    handle.classList.remove('idle');
     machineEl.classList.remove('ready');
     machineEl.classList.add('spinning');
     var h = cellH();
     var endY  = -((TARGET - 1) * h);
     var overY = endY - 0.45 * h; /* overshoot past the stop, then bounce back */
-    var endTriples = (spinIdx === 0) ? NEAR : WINT;
-    /* winning spin: third reel runs long for suspense */
-    var durations = (spinIdx === 0) ? [1900, 2500, 3150] : [2000, 2700, 4150];
+    var endTriples = WINT;
+    var durations = [2000, 2700, 4150]; /* third reel runs long for suspense */
     var audioOk = !muted && ac();
     var t0 = audioOk ? AC.currentTime : 0;
     reels.forEach(function(reel, i){
@@ -1229,24 +1066,6 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
     setTimeout(win, durations[2] + 430);
   }
 
-  function sndNearMiss(t0){
-    tone('triangle', 392, t0, 0.012, 0.28, 0.32);
-    tone('triangle', 311, t0 + 0.22, 0.012, 0.45, 0.32);
-  }
-
-  function nearMiss(){
-    spinsLeft = 1;
-    spinning = false;
-    machineEl.classList.remove('spinning');
-    machineEl.classList.add('ready');
-    handle.classList.add('idle');
-    idleText.textContent = 'So close — one more play';
-    hint.innerHTML = '<span class="arrow">&darr;</span> Spin again — last free play';
-    hint.style.display = 'flex';
-    skipBtn.style.display = '';
-    if(!muted && ac()) sndNearMiss(AC.currentTime + 0.1);
-    setTimeout(function(){ reels.forEach(function(r){ r.classList.remove('hit'); }); }, 1300);
-  }
 
   function burst(){
     var machine = document.querySelector('.machine');
@@ -1341,7 +1160,6 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
     played = false; spinning = false;
     machineEl.classList.remove('spinning','won');
     machineEl.classList.add('ready');
-    handle.classList.add('idle');
     skipBtn.style.display = '';
     skipBtn.textContent = 'Show the invitation again';
     invite.classList.remove('show');
@@ -1354,46 +1172,15 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
     hint.innerHTML = '<span class="arrow">&darr;</span> Press SPIN to open your invitation';
     hint.style.display = 'flex';
     reels.forEach(function(r){ r.classList.remove('hit'); });
-    spinsLeft = 2;
     currentTriple = START.map(function(t){return t.slice()});
     renderIdle();
   }
 
-  /* ----- handle interaction: click, keyboard, or drag down ----- */
   function pullAndSpin(){
     if(spinning || played) return;
     if(!muted && ac()) sndClunk(AC.currentTime);
-    handle.classList.remove('snap');
-    handle.classList.add('pulled');
-    setTimeout(function(){
-      handle.classList.add('snap');
-      handle.classList.remove('pulled');
-      spin();
-    }, 240);
+    spin();
   }
-
-  handle.addEventListener('click', function(e){
-    e.stopPropagation(); /* machine click would double-trigger */
-    pullAndSpin();
-  });
-  handle.addEventListener('keydown', function(e){
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pullAndSpin(); }
-  });
-
-  var dragStartY = null;
-  handle.addEventListener('pointerdown', function(e){
-    if(spinning || played) return;
-    dragStartY = e.clientY;
-    handle.setPointerCapture(e.pointerId);
-  });
-  handle.addEventListener('pointermove', function(e){
-    if(dragStartY === null || spinning || played) return;
-    if(e.clientY - dragStartY > 36){
-      dragStartY = null;
-      pullAndSpin();
-    }
-  });
-  handle.addEventListener('pointerup', function(){ dragStartY = null; });
 
   replay.addEventListener('click', reset);
 
@@ -1401,48 +1188,40 @@ header .logo{width:96px;height:auto;display:block;margin:0 auto 20px}
   document.getElementById('winTrio').innerHTML = ICONS[SUSHI] + ICONS[SUSHI] + ICONS[SUSHI];
   document.getElementById('ptIcons').innerHTML = ICONS[SUSHI] + ICONS[SUSHI] + ICONS[SUSHI];
 
-  /* add-to-calendar — 20:30–23:00 London time = 19:30–22:00 UTC.
-     Platform-aware: Android opens Google Calendar prefilled, iPhone gets an
-     .ics that opens in Apple Calendar, desktop downloads the .ics file. */
+  /* add-to-calendar — straight into the guest's calendar.
+     Google & Outlook open the event prefilled (phone and desktop, no file).
+     Apple opens an .ics directly in Calendar. */
   var EV = {
     title: 'Sushi Night at SUSHISAMBA',
     start: '20260701T193000Z',
     end:   '20260701T220000Z',
-    loc:   'SUSHISAMBA London — SAMBAROOM Private Dining Room, 110 Bishopsgate, London EC2N 4AY',
+    loc:   'SUSHISAMBA London \u2014 SAMBAROOM Private Dining Room, 110 Bishopsgate, London EC2N 4AY',
     desc:  'Dinner hosted by Aryze.'
   };
-  var ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Aryze//Sushi Night//EN',
-    'BEGIN:VEVENT',
-    'UID:sushi-night-sushisamba@aryze.io',
-    'DTSTAMP:20260611T120000Z',
-    'DTSTART:' + EV.start,
-    'DTEND:' + EV.end,
-    'SUMMARY:' + EV.title,
-    'LOCATION:' + EV.loc.replace(/,/g,'\\,'),
-    'DESCRIPTION:' + EV.desc.replace(/,/g,'\\,'),
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
-  var calBtn = document.getElementById('calBtn');
-  calBtn.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-  calBtn.addEventListener('click', function(e){
-    var ua = navigator.userAgent;
-    if(/android/i.test(ua)){
-      e.preventDefault();
-      location.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-        + '&text=' + encodeURIComponent(EV.title)
-        + '&dates=' + EV.start + '/' + EV.end
-        + '&details=' + encodeURIComponent(EV.desc)
-        + '&location=' + encodeURIComponent(EV.loc);
-    } else if(/iPad|iPhone|iPod/.test(ua)){
-      e.preventDefault();
-      var blob = new Blob([ics], {type:'text/calendar;charset=utf-8'});
-      location.href = URL.createObjectURL(blob);
-    }
-    /* anything else: default data-URI .ics download */
+  var enc = encodeURIComponent;
+  document.getElementById('calGoogle').href =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + enc(EV.title) + '&dates=' + EV.start + '/' + EV.end +
+    '&details=' + enc(EV.desc) + '&location=' + enc(EV.loc);
+  document.getElementById('calOutlook').href =
+    'https://outlook.office.com/calendar/0/action/compose?rru=addevent' +
+    '&subject=' + enc(EV.title) +
+    '&startdt=2026-07-01T19:30:00Z&enddt=2026-07-01T22:00:00Z' +
+    '&body=' + enc(EV.desc) + '&location=' + enc(EV.loc);
+  document.getElementById('calApple').addEventListener('click', function(e){
+    e.preventDefault();
+    var ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Aryze//Sushi Night//EN',
+      'BEGIN:VEVENT','UID:sushi-night-sushisamba@aryze.io','DTSTAMP:20260611T120000Z',
+      'DTSTART:' + EV.start,'DTEND:' + EV.end,'SUMMARY:' + EV.title,
+      'LOCATION:' + EV.loc.replace(/,/g,'\\,'),'DESCRIPTION:' + EV.desc.replace(/,/g,'\\,'),
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    var url = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
+    var a = document.createElement('a');
+    a.href = url; a.download = 'sushi-night-sushisamba.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   });
 
   /* reduced motion: reveal instantly */
